@@ -64,9 +64,17 @@ def split_nodes_link(old_nodes):
                     new_nodes.append(TextNode(sections[0], TextType.TEXT))
                     new_nodes.append(TextNode(alt, TextType.LINK, url))
                     remaining = sections[1]
-                if remaining != "":
-                    new_nodes.append(TextNode(remaining, TextType.TEXT))
+            if remaining != "":
+                new_nodes.append(TextNode(remaining, TextType.TEXT))
         else:
             new_nodes.append(node)
 
     return new_nodes
+
+def text_to_textnodes(text):
+    textnodes = split_nodes_delimiter([TextNode(text, TextType.TEXT)], "**", TextType.BOLD)
+    textnodes = split_nodes_delimiter(textnodes, "_", TextType.ITALIC)
+    textnodes = split_nodes_delimiter(textnodes, "`", TextType.CODE)
+    textnodes = split_nodes_image(textnodes)
+    textnodes = split_nodes_link(textnodes)
+    return textnodes
