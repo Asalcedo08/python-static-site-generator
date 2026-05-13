@@ -13,5 +13,5 @@ class ParentNode(HTMLNode):
         else:
             full_string = ""
             for child in self.children:
-                full_string += f"<{self.tag}>{child.to_html()}</{self.tag}>"
-            return full_string
+                full_string += child.to_html()
+            return f"<{self.tag}>{full_string}</{self.tag}>"
