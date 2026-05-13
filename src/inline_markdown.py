@@ -27,3 +27,46 @@ def extract_markdown_images(text):
 
 def extract_markdown_links(text):
     return re.findall(r"(?<!!)\[(.*?)\]\((.*?)\)", text)
+
+def split_nodes_image(old_nodes):
+    new_nodes = []
+    for node in old_nodes:
+        text = node.text
+        if node.text_type == TextType.TEXT:
+            images = extract_markdown_images(node.text)
+            remaining = text
+
+            for alt, url in images:
+                full_markdown = f"![{alt}]({url})"
+                sections = remaining.split(full_markdown, 1)
+                if sections[0] != "":
+                    new_nodes.append(TextNode(sections[0], TextType.TEXT))
+                new_nodes.append(TextNode(alt, TextType.IMAGE, url))
+                remaining = sections[1]
+            if remaining != "":
+                new_nodes.append(TextNode(remaining, TextType.TEXT))
+        else:
+            new_nodes.append(node)
+
+    return new_nodes
+
+def split_nodes_link(old_nodes):
+    new_nodes = []
+    for node in old_nodes:
+        text = node.text
+        if node.text_type == TextType.TEXT:
+            links = extract_markdown_links(text)
+            remaining = text
+            for alt, url in links:
+                full_markdown = f"[{alt}]({url})"
+                sections = remaining.split(full_markdown, 1)
+                if sections[0] != "":
+                    new_nodes.append(TextNode(sections[0], TextType.TEXT))
+                    new_nodes.append(TextNode(alt, TextType.LINK, url))
+                    remaining = sections[1]
+                if remaining != "":
+                    new_nodes.append(TextNode(remaining, TextType.TEXT))
+        else:
+            new_nodes.append(node)
+
+    return new_nodes
