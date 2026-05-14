@@ -74,7 +74,7 @@ def markdown_to_html_node(markdown):
             full_string = ""
             for line in block.split("\n"):
                 full_string += f"\n{line.lstrip(">").strip()}"
-            full_string.strip()
+            full_string = full_string.strip()
             nodes.append(ParentNode(tag="blockquote", children=text_to_children(full_string)))
         elif block_type == BlockType.UNORDERED_LIST:
             parent_nodes =[]
