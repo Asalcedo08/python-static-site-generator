@@ -1,8 +1,28 @@
+import os
+import shutil
+
 from textnode import TextNode, TextType
 
 
 def main():
-    test = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
-    print(test)
+    copy_contents("./static", "./public")
+
+def copy_contents(source, destination):
+    try:
+        shutil.rmtree(destination, ignore_errors=False)
+        os.mkdir(destination)
+    except Exception as e:
+        os.mkdir(destination)
+
+    contents = os.listdir(source)
+
+    for file in contents:
+        if not os.path.isfile(f"{source}/{file}"):
+            os.mkdir(f"{destination}/{file}")
+            copy_contents(f"{source}/{file}", f"{destination}/{file}")
+        else:
+            shutil.copy(f"{source}/{file}", f"{destination}/{file}")
+
+
 
 main()
