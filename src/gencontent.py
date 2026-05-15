@@ -1,4 +1,5 @@
 import os
+import pathlib
 
 from block_markdown import markdown_to_html_node
 def extract_title(markdown):
@@ -28,3 +29,11 @@ def generate_page(from_path, template_path, dest_path):
 
     with open(dest_path, "w") as f:
         f.write(template)
+
+def generate_pages_recursive(dir_path, template_path, dest_dir_path):
+    files = os.listdir(dir_path)
+    for file in files:
+        if os.path.isdir(os.path.join(dir_path, file)):
+            generate_pages_recursive(os.path.join(dir_path, file), template_path, os.path.join(dest_dir_path, file))
+        else:
+            generate_page(os.path.join(dir_path, file), template_path, os.path.join(dest_dir_path, pathlib.Path(file).with_suffix(".html")))

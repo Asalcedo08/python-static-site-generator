@@ -62,8 +62,8 @@ def split_nodes_link(old_nodes):
                 sections = remaining.split(full_markdown, 1)
                 if sections[0] != "":
                     new_nodes.append(TextNode(sections[0], TextType.TEXT))
-                    new_nodes.append(TextNode(alt, TextType.LINK, url))
-                    remaining = sections[1]
+                new_nodes.append(TextNode(alt, TextType.LINK, url))
+                remaining = sections[1]
             if remaining != "":
                 new_nodes.append(TextNode(remaining, TextType.TEXT))
         else:
